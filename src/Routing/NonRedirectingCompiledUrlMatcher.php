@@ -19,7 +19,7 @@ class NonRedirectingCompiledUrlMatcher extends CompiledUrlMatcher implements Red
      *
      * {@inheritdoc}
      */
-    public function redirect(string $path, string $route, string $scheme = null): array
+    public function redirect(string $path, string $route, ?string $scheme = null): array
     {
         return [
             'scheme' => $scheme,

@@ -19,7 +19,7 @@ class RedirectingCompiledUrlMatcher extends CompiledUrlMatcher implements Redire
      *
      * {@inheritdoc}
      */
-    public function redirect(string $path, string $route, string $scheme = null): array
+    public function redirect(string $path, string $route, ?string $scheme = null): array
     {
         // TODO: create RedirectController
         return [

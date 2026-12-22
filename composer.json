@@ -21,11 +21,11 @@
     "php": ">=8.4.1",
     "letsdrink/ouzo-goodies": "^1.8",
     "psr/log": "^3.0",
-    "symfony/config": "^6.4|^7.4",
-    "symfony/dependency-injection": "^6.4|^7.4",
-    "symfony/http-foundation": "^6.4|^7.4",
-    "symfony/mime": "^6.4|^7.4",
-    "symfony/routing": "^6.4|^7.4",
+    "symfony/config": "^6.4 || ^7.4 || ^8.2",
+    "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.2",
+    "symfony/http-foundation": "^6.4 || ^7.4 || ^8.2",
+    "symfony/mime": "^6.4 || ^7.4 || ^8.2",
+    "symfony/routing": "^6.4 || ^7.4 || ^8.2",
     "yosymfony/toml": "^1.0"
   },
   "require-dev": {
@@ -38,8 +38,8 @@
     "monolog/monolog": "^3.2",
     "phpunit/phpunit": "^9.5",
     "roave/security-advisories": "dev-latest",
-    "symfony/property-access": "^6.4|^7.4",
-    "symfony/serializer": "^6.4|^7.4",
+    "symfony/property-access": "^6.4 || ^7.4 || ^8.2",
+    "symfony/serializer": "^6.4 || ^7.4 || ^8.2",
     "symplify/easy-coding-standard": "^12.3",
     "twig/twig": "^3.0"
   },
@@ -52,6 +52,7 @@
     "twig/twig": "Twig, the flexible, fast, and secure template language for PHP"
   },
   "minimum-stability": "dev",
+  "prefer-stable": true,
   "autoload": {
     "psr-4": {
       "Mvc4us\\": "src/"

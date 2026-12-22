@@ -86,22 +86,34 @@ abstract class AbstractController implements ControllerInterface
     /**
      * Forwards the request to another controller.
      *
-     * @param string $controllerName
+     * @param string|array $controller Controller name to call its handle() method or [controllerName, methodName]
      * @param \Symfony\Component\HttpFoundation\Request $request
      * @return \Symfony\Component\HttpFoundation\Response
      * @throws \Mvc4us\Controller\Exception\CircularForwardException
      */
-    protected function forward(string $controllerName, Request $request): Response
+    protected function forward(string|array $controller, Request $request): Response
     {
-        self::$callStack[static::class] = (self::$callStack[static::class] ?? 0) + 1;
+        $controllerName = $controller;
+        $methodName = 'handle';
+        if (is_array($controller)) {
+            [$controllerName, $methodName] = $controller;
+        }
 
+        $endpoint = $controllerName . '::' . $methodName;
         $maxStack = Config::get('app.controllerForwardLimit') ?? 10;
-        if ((self::$callStack[$controllerName] ?? 0) > $maxStack) {
+        $depth = (self::$callStack[$endpoint] ?? 0) + 1;
+        if ($depth > $maxStack) {
             throw new CircularForwardException(sprintf('Maximum forward recursion of %d reached.', $maxStack));
         }
-        $response = $this->getController($controllerName)->handle($request->duplicate());
-        self::$callStack[static::class]--;
-        return $response;
+
+        self::$callStack[$endpoint] = $depth;
+        try {
+            return $this->getController($controllerName)->$methodName($request->duplicate());
+        } finally {
+            if (--self::$callStack[$endpoint] === 0) {
+                unset(self::$callStack[$endpoint]);
+            }
+        }
     }
 
     /**
@@ -185,7 +197,7 @@ abstract class AbstractController implements ControllerInterface
      */
     protected function file(
         \SplFileInfo|string $file,
-        string $fileName = null,
+        ?string $fileName = null,
         string $disposition = ResponseHeaderBag::DISPOSITION_ATTACHMENT
     ): BinaryFileResponse {
         $response = new BinaryFileResponse($file);
